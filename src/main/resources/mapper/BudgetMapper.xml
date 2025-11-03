@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.mapper.BudgetMapper">
+
+    <select id="searchAll" resultType="com.example.demo.entity.Budget">
+        SELECT
+            b.id,
+            b.budget_name AS budgetName,
+            b.amount,
+            b.date,
+            b.delete_flg AS deleteFlg
+        FROM
+            budget b
+        WHERE
+            b.delete_flg IS false
+        ORDER BY b.id
+    </select>
+
+<insert id="insertOne" parameterType="com.example.demo.entity.Budget">
+insert into budget(
+       budget_name,
+       amount,
+       date,
+       delete_flg
+       )VALUES(
+        #{budgetName},
+        #{amount,jdbcType=INTEGER},
+        #{date,jdbcType=DATE},
+        #{deleteFlg,jdbcType=BOOLEAN}
+        )
+</insert>
+
+<update id="update" parameterType="com.example.demo.entity.Budget">
+    UPDATE
+    budget b
+    SET
+    b.budget_name = #{budgetName},
+    b.amount = #{amount},
+    b.date = #{date}
+    WHERE
+    b.delete_flg IS false
+    AND
+    b.id = #{id}
+</update>
+
+<update id="delete" parameterType="com.example.demo.entity.Budget">
+  UPDATE budget b
+  SET b.delete_flg = true
+  WHERE b.delete_flg IS false
+  AND b.id = #{id}
+</update>
+
+<select id="search" parameterType="int" resultType="com.example.demo.entity.Budget">
+    SELECT 
+        b.id,
+        b.budget_name AS budgetName,
+        b.amount,
+        b.date,
+        b.delete_flg,
+        b.update_date,
+        b.create_date
+    FROM
+        budget b
+    WHERE 
+        b.delete_flg IS false
+        AND b.id = #{id}
+</select>
+
+
+
+</mapper>
